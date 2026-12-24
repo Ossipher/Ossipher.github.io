@@ -1,5 +1,4 @@
 @font-face { font-family: 'Beowulf'; src: url('/fonts/BeowulfModern.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'MatrixNFI'; src: url('/fonts/MatrixCodeNFI.ttf') format('truetype'); font-display: swap; }
 
 :root { --bone: #cfc9bc; --dim: #777; --line: #262420; }
 * { box-sizing: border-box; }
@@ -20,48 +19,15 @@ header .banner { flex: 1; min-width: 0; height: 100%; object-fit: cover;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
   mask-image: linear-gradient(90deg, transparent, #000 30%); }
 
-/* nav: Matrix Code NFI */
+/* nav */
 nav { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center;
       gap: 4px 20px; padding: 6px 16px 7px; border-top: 1px solid var(--dim);
       border-bottom: 1px solid var(--line); background: #0a0908; }
-nav a { font: 16px 'MatrixNFI', monospace; color: var(--bone); text-decoration: none; letter-spacing: .03em; }
+nav a { font: 16px 'Courier New', monospace; color: var(--bone); text-decoration: none; letter-spacing: .03em; }
 nav a::before { content: "> "; color: #555; }
 nav a:hover { background: #fff; color: #000; }
 
 /* layout */
 .wrap { display: grid; grid-template-columns: 150px minmax(0, 1fr); max-width: 1100px;
         margin: 0 auto; border: solid var(--line); border-width: 0 1px; }
-aside { padding: 14px 12px; border-right: 1px solid var(--line); }
-aside h4 { font: 14px 'MatrixNFI', monospace; color: var(--bone); margin: 0 0 1px; letter-spacing: .03em; }
-aside h4::before { content: "$ "; color: #555; }
-aside ul { list-style: none; margin: 0 0 10px; padding: 4px 7px;
-           background: #000; border: 1px solid #2e2e2e; }
-aside li { font: 13px/1.35 'MatrixNFI', monospace; color: #999; padding: 0 0 0 16px; text-indent: -16px; }
-aside li::before { content: "├"; color: #555; white-space: pre; }
-aside li:last-child::before { content: "└"; }
-aside li:hover { color: #fff; }
-
-main { padding: 16px 26px 32px; min-height: 60vh; background: #050403d9; overflow-wrap: break-word; }
-
-h1, h2, h3 { font-family: 'Beowulf', serif; font-weight: 400; color: #fff;
-             line-height: 1.15; margin: .9em 0 .3em; letter-spacing: .01em; }
-h1 { font-size: 30px; margin-top: 0; }
-h2 { font-size: 22px; border-bottom: 1px solid var(--line); }
-h3 { font-size: 18px; }
-a { color: #fff; }
-p { font-weight: 300; }
-
-/* hero image on post pages, placeholder fallback */
-.post-hero { display: block; width: 100%; max-height: 300px; object-fit: cover;
-             border: 1px solid #333; margin-bottom: 18px; filter: grayscale(.3) brightness(.85); }
-
-/* post list on home: tight, Beowulf titles */
-main { counter-reset: entry; }
-.entry { counter-increment: entry; padding: 0 0 6px; margin-bottom: 6px;
-         border-bottom: 1px solid var(--line); }
-.entry h3 { font-size: 20px; margin: 0; line-height: 1.1; }
-.entry h3::before { content: counter(entry, decimal-leading-zero) " — "; color: #666;
-                     font-family: 'MatrixNFI', monospace; font-size: 12px; vertical-align: 2px; }
-.entry h3 a { color: inherit; text-decoration: none; }
-.entry h3 a:hover { background: #fff; color: #000; }
-.entry p { font-size:
+aside { padding: 14px 12px; border-right: 1px solid
