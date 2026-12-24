@@ -97,20 +97,19 @@ body.post-view {
 
 .post-stage {
   max-width: 1100px;
-  margin: 40px auto 64px;
-  padding: 0 16px;
+  margin: 46px auto 64px;
+  padding: 0 36px;
 }
 
 .post-box {
   position: relative;
-  display: grid;
-  grid-template-columns: 170px minmax(0, 1fr);
   background: rgba(10, 10, 10, 0.94);
   border: 1px solid #3a352d;
   box-shadow:
     0 0 0 1px #000,
     inset 0 0 35px rgba(0, 0, 0, 0.9),
     0 14px 40px rgba(0, 0, 0, 0.95);
+  padding: 34px 44px 48px;
 }
 
 .post-box::before {
@@ -143,37 +142,25 @@ body.post-view {
   filter: drop-shadow(-3px 6px 8px rgba(0, 0, 0, 0.95));
 }
 
-.post-sidebar {
-  padding: 34px 16px 48px;
-  border-right: 1px solid var(--line);
-  font-size: 13px;
-}
-.post-sidebar h4 {
-  font: 600 15px 'Oswald', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  color: #eee;
-  margin: 0 0 8px;
-}
-.post-sidebar ul {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 0;
-}
-.post-sidebar li {
-  padding: 2px 0;
-  color: #e6e6e6;
-  font-family: "Lucida Console", Monaco, monospace;
-  font-size: 11.5px;
-  line-height: 1.35;
-}
-.post-sidebar li::before {
-  content: "~ ";
-  color: #888;
+.post-layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
 }
 
-.post-content {
-  padding: 34px 44px 48px;
+.post-cover-col {
+  position: sticky;
+  top: 24px;
+}
+
+.post-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #3a352d;
+  box-shadow: 0 4px 16px #000;
+  margin: 0;
 }
 
 .post-header-bar {
@@ -282,7 +269,7 @@ body.post-view {
   background: none;
 }
 
-.post-body img:not(.ornament-left):not(.ornament-top-right) {
+.post-body img:not(.ornament-left):not(.ornament-top-right):not(.post-cover) {
   border: 1px solid #3a352d;
   box-shadow: 0 4px 16px #000;
 }
@@ -293,13 +280,16 @@ body.post-view {
     padding: 0 14px;
   }
   .post-box {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .post-sidebar {
-    display: none;
-  }
-  .post-content {
     padding: 22px 18px 32px;
+  }
+  .post-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .post-cover-col {
+    position: static;
+    max-width: 320px;
+    margin: 0 auto;
   }
   .ornament-left,
   .ornament-top-right {
