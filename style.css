@@ -1,54 +1,59 @@
-@import url('https://fonts.googleapis.com/css2?family=VT323&family=IBM+Plex+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap');
 
+:root { --bone: #d8d2c4; --dim: #8a857a; --line: #3b3833; }
 * { box-sizing: border-box; }
-html { background: #000; }
-body { margin: 0; color: #ccc; font: 15px/1.75 'IBM Plex Mono', monospace; }
+html { background: #070605 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E"); }
+body { margin: 0; color: var(--bone); font: 14px/1.7 Verdana, sans-serif; }
 
-.banner { display: block; width: 100%; height: 380px; object-fit: cover;
-          object-position: center 30%; border-bottom: 1px solid #444; }
+.banner { display: block; width: 100%; height: 17vw; min-height: 140px;
+          object-fit: cover; object-position: center 45%;
+          filter: sepia(.25) contrast(1.1) brightness(.85); }
 
-.wrap { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 32px;
-        max-width: 1300px; margin: 0 auto; padding: 40px 24px; }
-aside { align-self: start; }
-aside p { color: #777; font-size: 12px; margin: 4px 0 24px; }
-.brand { font: 40px/1 'VT323', monospace; color: #fff; text-decoration: none; }
-nav a { display: block; font: 22px 'VT323', monospace; color: #ccc;
-        text-decoration: none; padding: 2px 8px; border-left: 2px solid #333; }
-nav a:hover { color: #fff; border-color: #fff; padding-left: 16px; }
+nav { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center;
+      gap: 8px 40px; padding: 10px 16px 14px; border-top: 1px solid var(--dim);
+      border-bottom: 1px solid var(--line);
+      background: repeating-linear-gradient(90deg, var(--dim) 0 1px, transparent 1px 24px) top / 100% 6px no-repeat #0b0a09; }
+nav a { font: 24px 'IM Fell English', serif; color: var(--bone); text-decoration: none; }
+nav .brand { font-size: 38px; color: #fff; }
+nav a:hover { color: #fff; text-shadow: 0 0 10px #fff; }
 
-.window { background: #070707ee; border: 1px solid #333; box-shadow: 0 0 40px #ffffff14; }
-.bar { padding: 6px 14px; border-bottom: 1px solid #333; color: #777; font-size: 12px; }
-.bar::after { content: "■ ■ ■"; float: right; color: #fff; }
-main { padding: 24px 32px 40px; overflow-wrap: break-word; }
+.wrap { display: grid; grid-template-columns: 180px minmax(0, 1fr); max-width: 1100px;
+        margin: 0 auto; border: solid var(--line); border-width: 0 1px; }
+aside { padding: 24px 18px; border-right: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+h4 { font: italic 20px 'IM Fell English', serif; color: var(--bone); margin: 0;
+     border-bottom: 1px solid var(--line); }
+aside p { margin: 8px 0 28px; }
+main { padding: 20px 32px 40px; min-height: 60vh; background: #070605d9; overflow-wrap: break-word; }
 
-h1, h2, h3 { font-family: 'VT323', monospace; font-weight: 400; color: #fff;
-             line-height: 1.15; margin: 1.3em 0 .5em; }
-h1 { font-size: 40px; margin-top: 0; }
-h2 { font-size: 30px; }
-h3 { font-size: 24px; }
-h2::before { content: "# "; color: #888; }
+h1, h2, h3 { font-family: 'IM Fell English', serif; font-weight: 400; color: #bdb4a0;
+             line-height: 1.2; margin: 1.3em 0 .5em; }
+h1 { font-size: 38px; margin-top: 0; }
+h2 { font-size: 28px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 23px; }
 a { color: #fff; }
 
-.home main ul { list-style: none; padding: 0; }
-.home main li { padding: 10px 0; border-bottom: 1px dashed #333; color: #777; }
-.home main li a { color: #ccc; text-decoration: none; }
-.home main li a:hover { color: #fff; text-shadow: 0 0 8px #fff; }
+main { counter-reset: entry; }
+.entry { counter-increment: entry; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.entry h3::before { content: counter(entry, upper-alpha) ". "; color: var(--dim); }
+.entry h3 a { color: inherit; text-decoration: none; }
+.entry h3 a:hover { color: #fff; text-shadow: 0 0 8px #fff; }
 
-main img { display: block; max-width: 100%; height: auto; margin: 24px auto 8px; border: 1px solid #333; }
-main img + em { display: block; text-align: center; font-size: 12px; color: #777; }
-code { font-family: inherit; color: #fff; }
-pre { background: #000; border: 1px solid #333; border-left: 3px solid #fff;
-      padding: 14px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
-pre code { color: #ccc; }
-.highlight .c, .highlight .c1, .highlight .cm { color: #666; }
-.highlight .k, .highlight .nb, .highlight .nf { color: #fff; font-weight: 700; }
-blockquote { margin: 20px 0; padding: 4px 16px; border-left: 3px double #fff; }
+main img { display: block; max-width: 100%; height: auto; margin: 24px auto 8px; border: 1px solid var(--dim); }
+main img + em { display: block; text-align: center; font-size: 12px; color: var(--dim); }
+code { font-family: 'Courier New', monospace; color: #fff; }
+pre { background: #000; border: 1px solid var(--line); border-left: 3px solid var(--bone);
+      padding: 14px; overflow-x: auto; }
+pre code { color: var(--bone); }
+.highlight .c, .highlight .c1, .highlight .cm { color: #6d685f; }
+blockquote { margin: 20px 0; padding: 0 16px; border-left: 3px double var(--dim); }
 table { border-collapse: collapse; width: 100%; }
-th, td { border: 1px solid #333; padding: 6px 10px; }
+th, td { border: 1px solid var(--line); padding: 6px 10px; }
+footer { text-align: center; padding: 14px; border-top: 1px solid var(--line); color: var(--dim);
+         font: 16px 'IM Fell English', serif; }
 
 @media (max-width: 720px) {
-  .banner { height: 200px; }
-  .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px 12px; }
-  nav { display: flex; gap: 8px; }
-  main { padding: 18px; }
+  .wrap { grid-template-columns: minmax(0, 1fr); }
+  aside { display: none; }
+  nav { gap: 6px 20px; }
+  main { padding: 16px; }
 }
