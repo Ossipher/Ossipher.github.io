@@ -4,28 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | default: site.title }}</title>
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=5">
   <script src="/rain.js" defer></script>
 </head>
-<body class="{% if page.url == '/' %}home{% endif %}">
+<body>
   <img class="banner" src="/images/banner.jpg" alt="">
+  <nav>
+    <a class="brand" href="/">Ossipher</a>
+    <a href="/">{home</a>
+    <a href="/about.html">{about</a>
+    <a href="https://github.com/Ossipher">{github</a>
+  </nav>
   <div class="wrap">
     <aside>
-      <a class="brand" href="/">Ossipher</a>
+      <h4>whoami</h4>
       <p>security person</p>
-      <nav>
-        <a href="/">home</a>
-        <a href="/about.html">about</a>
-        <a href="https://github.com/Ossipher">github</a>
-      </nav>
+      <h4>topics</h4>
+      <p>exploit dev<br>reversing<br>research notes</p>
     </aside>
-    <div class="window">
-      <div class="bar">ossipher@lab:~{{ page.url }}</div>
-      <main>
-        {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
-        {{ content }}
-      </main>
-    </div>
+    <main>
+      {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
+      {{ content }}
+    </main>
   </div>
+  <footer>Ossipher :: <a href="/">home</a></footer>
 </body>
 </html>
