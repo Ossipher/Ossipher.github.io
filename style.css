@@ -57,3 +57,19 @@ footer { text-align: center; padding: 14px; border-top: 1px solid var(--line); c
   nav { gap: 6px 20px; }
   main { padding: 16px; }
 }
+
+header { display: flex; height: 220px; background: #000; }
+.id { flex: 0 0 34%; display: flex; align-items: center; justify-content: center;
+      gap: 18px; text-decoration: none; }
+.id img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--bone); }
+.id span { font: 46px 'IM Fell English', serif; color: #fff; }
+header .banner { flex: 1; min-width: 0; width: auto; height: 100%; min-height: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%);
+  mask-image: linear-gradient(90deg, transparent, #000 30%); }
+
+@media (max-width: 720px) {
+  header { height: 150px; }
+  .id { flex-basis: 55%; gap: 10px; }
+  .id img { width: 64px; height: 64px; }
+  .id span { font-size: 28px; }
+}
