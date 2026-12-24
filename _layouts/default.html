@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | default: site.title }}</title>
-  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=7">
   <script src="/rain.js" defer></script>
 </head>
 <body>
-    <header>
+  <header>
     <a class="id" href="/">
       <img src="/images/pfp.png" alt="">
       <span>Ossipher</span>
@@ -21,7 +21,7 @@
     <a href="https://github.com/Ossipher">github</a>
   </nav>
   <div class="wrap">
-        <aside>
+    <aside>
       <h4>whoami</h4>
       <ul>
         <li>security person</li>
@@ -35,6 +35,9 @@
       </ul>
     </aside>
     <main>
+      {% if page.collection == "posts" %}
+        <img class="post-hero" src="{{ page.image | default: '/images/placeholder.jpg' }}" alt="">
+      {% endif %}
       {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
       {{ content }}
     </main>
