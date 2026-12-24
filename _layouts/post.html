@@ -26,20 +26,36 @@
       <img class="ornament-left" src="/images/ornament-left.png" alt="">
       <img class="ornament-top-right" src="/images/ornament-top-right.png" alt="">
 
-      <div class="post-header-bar">
-        <span class="post-tag">ARCHIVE // {{ page.date | date: "%Y.%m.%d" }}</span>
-        <a class="post-back" href="/">← BACK TO INDEX</a>
+      <aside class="post-sidebar">
+        <h4>Whoami</h4>
+        <ul>
+          <li>A Security Person</li>
+        </ul>
+        <h4>Topics</h4>
+        <ul>
+          <li>Security Research Notes</li>
+          <li>Malware Techniques & Notes</li>
+          <li>Exploit Dev Learning Log</li>
+          <li>Misc</li>
+        </ul>
+      </aside>
+
+      <div class="post-content">
+        <div class="post-header-bar">
+          <span class="post-tag">ARCHIVE // {{ page.date | date: "%Y.%m.%d" }}</span>
+          <a class="post-back" href="/">← BACK TO INDEX</a>
+        </div>
+
+        <article class="post-body">
+          <h1>{{ page.title }}</h1>
+
+          {% if page.image %}
+            <img class="post-hero" src="{{ page.image }}" alt="">
+          {% endif %}
+
+          {{ content }}
+        </article>
       </div>
-
-      <article class="post-body">
-        <h1>{{ page.title }}</h1>
-
-        {% if page.image %}
-          <img class="post-hero" src="{{ page.image }}" alt="">
-        {% endif %}
-
-        {{ content }}
-      </article>
     </div>
   </div>
 
