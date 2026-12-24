@@ -61,3 +61,11 @@ nav .menu a { font: 24px 'VT323', monospace; color: var(--mint);
 nav .menu a::before { content: "~ "; color: var(--rust); }
 nav .menu a::after { content: none; }
 nav .menu a:hover { color: #000; }
+
+:root { --mint: #d0d0d0; }
+html { background: #000 linear-gradient(#000b, #000b), #000 url('/bg.jpg') center / cover fixed; }
+html { background: linear-gradient(#000b, #000b) fixed, #000 url('/bg.jpg') center / cover fixed; }
+body { background: none; }
+main { background: #050505e6; box-shadow: 0 0 30px #ff8a2a33, 8px 8px 0 #000; }
+a:hover, nav .menu a:hover { background: none; color: var(--rust);
+                             text-shadow: 0 0 8px var(--rust); }
