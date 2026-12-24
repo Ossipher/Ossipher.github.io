@@ -3,10 +3,11 @@
 
 @font-face {
   font-family: 'Beyond Wonderland';
-  src: url('Beyond Wonderland.ttf') format('truetype');
+  src: url('fonts/Beyond Wonderland.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
+
 
 :root { --bone: #cfc9bc; --dim: #888; --line: #2a2a2a; }
 * { box-sizing: border-box; }
