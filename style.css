@@ -1,5 +1,4 @@
-
-@import url('https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Oswald:wght@400;600&display=swap');
 
 @font-face {
   font-family: 'Beyond Wonderland';
@@ -7,7 +6,6 @@
   font-weight: normal;
   font-style: normal;
 }
-
 
 :root { --bone: #cfc9bc; --dim: #888; --line: #2a2a2a; }
 * { box-sizing: border-box; }
@@ -20,8 +18,8 @@ header { display: flex; height: 220px; background: #000; }
       gap: 28px; padding-left: 36px; text-decoration: none; }
 
 .id img { width: 110px; height: 110px; border-radius: 50%; border: 3px solid var(--bone); }
-.id span { 
-  font: 400 72px 'Beyond Wonderland', 'Book Antiqua', 'Palatino Linotype', serif; 
+.id span {
+  font: 400 72px 'Beyond Wonderland', 'Book Antiqua', 'Palatino Linotype', serif;
   color: #f2f0ec;
   letter-spacing: 1px;
   text-shadow: 0 0 1px rgba(255, 255, 255, 0.4), 1px 1px 2px #000;
@@ -92,15 +90,15 @@ footer { text-align: center; padding: 14px; border-top: 1px solid var(--line);
   aside { display: none; }
   main { padding: 16px; }
 }
-/*  DEDICATED POST VIEW (Centered Dossier + PNG Ornaments) */
+
 body.post-view {
-  background: transparent; /* Lets html #090909 + rain.js show through */
+  background: transparent;
 }
 
 .post-stage {
   max-width: 920px;
   margin: 46px auto 64px;
-  padding: 0 36px; /* Room on sides so overhanging PNGs don't clip */
+  padding: 0 36px;
 }
 
 .post-box {
@@ -114,7 +112,6 @@ body.post-view {
   padding: 34px 44px 48px;
 }
 
-/* Subtle inner double-frame line like 2000s dark game sites */
 .post-box::before {
   content: "";
   position: absolute;
@@ -123,12 +120,11 @@ body.post-view {
   pointer-events: none;
 }
 
-/* --- OVERLAPPING PNG IMAGES FROM YOUR SKETCH --- */
 .ornament-left {
   position: absolute;
-  left: -58px;      /* Adjust negative value to pull further left/right */
-  top: 70px;        /* Vertical position along left edge */
-  width: 95px;      /* Adjust to fit your PNG width */
+  left: -58px;
+  top: 70px;
+  width: 95px;
   height: auto;
   pointer-events: none;
   z-index: 3;
@@ -137,16 +133,15 @@ body.post-view {
 
 .ornament-top-right {
   position: absolute;
-  right: -46px;     /* Hangs off the right edge */
-  top: -38px;       /* Wraps over the top-right corner */
-  width: 135px;     /* Adjust to fit your PNG width */
+  right: -46px;
+  top: -38px;
+  width: 135px;
   height: auto;
   pointer-events: none;
   z-index: 3;
   filter: drop-shadow(-3px 6px 8px rgba(0, 0, 0, 0.95));
 }
 
-/* Top metadata bar inside the post box */
 .post-header-bar {
   display: flex;
   justify-content: space-between;
@@ -169,12 +164,11 @@ body.post-view {
   text-decoration: underline;
 }
 
-/* Post Title & Content Styling (Scorn / 25th Ward / id 2002 vibe) */
 .post-body h1 {
   font-family: 'Almendra', Georgia, serif;
   font-size: 34px;
   font-weight: 700;
-  color: #d8c7a8; /* Weathered bone/parchment */
+  color: #ff7a33;
   letter-spacing: 0.4px;
   line-height: 1.2;
   margin: 0 0 22px;
@@ -216,7 +210,6 @@ body.post-view {
   color: #fff;
 }
 
-/* Retro square bullets matching the 2002 screenshot */
 .post-body ul {
   list-style: none;
   padding-left: 6px;
@@ -236,7 +229,6 @@ body.post-view {
   color: #a39274;
 }
 
-/* Code blocks & inline code inside the dark box */
 .post-body pre {
   background: #050505;
   border: 1px solid #2d2923;
@@ -256,7 +248,6 @@ body.post-view {
   background: none;
 }
 
-/* Images embedded in the markdown post */
 .post-body img:not(.ornament-left):not(.ornament-top-right) {
   border: 1px solid #3a352d;
   box-shadow: 0 4px 16px #000;
@@ -272,21 +263,6 @@ body.post-view {
   }
   .ornament-left,
   .ornament-top-right {
-    display: none; /* Prevents horizontal overflow on narrow phone screens */
+    display: none;
   }
 }
-
-.post-stage { display: flex; justify-content: center; padding: 24px 16px 48px; }
-.post-box { width: 100%; max-width: 760px; border: 1px solid #3a3a3a; background: #0d0d0d; }
-.post-header-bar { display: flex; justify-content: space-between; align-items: center;
-                    padding: 10px 18px; border-bottom: 1px solid var(--line);
-                    font: 12px 'Oswald', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
-.post-tag { color: var(--dim); }
-.post-back { color: var(--bone); text-decoration: none; }
-.post-back:hover { color: #fff; text-decoration: underline; }
-.post-box .post-hero { display: block; width: 100%; max-height: 280px; object-fit: cover;
-                        margin: 0; border: 0; border-bottom: 1px solid var(--line); }
-.post-body { padding: 24px 32px 40px; }
-.post-body h1 { color: #ff7a33; }
-.post-body img { display: block; max-width: 100%; height: auto; margin: 20px auto 6px; border: 1px solid #444; }
-.post-body img + em { display: block; text-align: center; font-size: 12px; color: var(--dim); }
