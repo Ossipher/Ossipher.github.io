@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
 :root { --bone: #d8d2c4; --dim: #8a857a; --line: #3b3833; }
 * { box-sizing: border-box; }
@@ -73,3 +74,25 @@ header .banner { flex: 1; min-width: 0; width: auto; height: 100%; min-height: 0
   .id img { width: 64px; height: 64px; }
   .id span { font-size: 28px; }
 }
+
+
+
+
+
+nav a, aside, aside h4, main h1, main h2, main h3 {
+  font-family: 'VT323', monospace; font-style: normal; color: #e8e8e8;
+  text-shadow: 0 0 6px #ffffff80; }
+nav { background-color: #000; }
+nav a { font-size: 28px; }
+nav a::before { content: "> "; color: #777; }
+nav a:hover { background: #fff; color: #000; text-shadow: none; }
+
+aside { font-size: 17px; background: #000c; }
+aside h4 { font-size: 24px; }
+aside h4::before { content: "$ "; color: #777; }
+
+main { background: #00000099; }
+.entry h3 { font-size: 26px; }
+.entry h3::before { content: "[" counter(entry, decimal-leading-zero) "] "; color: #777; }
+.entry h3 a:hover { background: #fff; color: #000; text-shadow: none; }
+.entry h3 a:hover::after { content: "_"; }
