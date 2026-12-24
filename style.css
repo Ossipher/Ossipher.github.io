@@ -92,4 +92,187 @@ footer { text-align: center; padding: 14px; border-top: 1px solid var(--line);
   aside { display: none; }
   main { padding: 16px; }
 }
+/*  DEDICATED POST VIEW (Centered Dossier + PNG Ornaments) */
+body.post-view {
+  background: transparent; /* Lets html #090909 + rain.js show through */
+}
+
+.post-stage {
+  max-width: 920px;
+  margin: 46px auto 64px;
+  padding: 0 36px; /* Room on sides so overhanging PNGs don't clip */
+}
+
+.post-box {
+  position: relative;
+  background: rgba(10, 10, 10, 0.94);
+  border: 1px solid #3a352d;
+  box-shadow:
+    0 0 0 1px #000,
+    inset 0 0 35px rgba(0, 0, 0, 0.9),
+    0 14px 40px rgba(0, 0, 0, 0.95);
+  padding: 34px 44px 48px;
+}
+
+/* Subtle inner double-frame line like 2000s dark game sites */
+.post-box::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #221f1b;
+  pointer-events: none;
+}
+
+/* --- OVERLAPPING PNG IMAGES FROM YOUR SKETCH --- */
+.ornament-left {
+  position: absolute;
+  left: -58px;      /* Adjust negative value to pull further left/right */
+  top: 70px;        /* Vertical position along left edge */
+  width: 95px;      /* Adjust to fit your PNG width */
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(3px 6px 8px rgba(0, 0, 0, 0.95));
+}
+
+.ornament-top-right {
+  position: absolute;
+  right: -46px;     /* Hangs off the right edge */
+  top: -38px;       /* Wraps over the top-right corner */
+  width: 135px;     /* Adjust to fit your PNG width */
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+  filter: drop-shadow(-3px 6px 8px rgba(0, 0, 0, 0.95));
+}
+
+/* Top metadata bar inside the post box */
+.post-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Lucida Console", Monaco, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: #8c8270;
+  border-bottom: 1px solid #2b2722;
+  padding-bottom: 10px;
+  margin-bottom: 22px;
+}
+
+.post-back {
+  color: #b5a68c;
+  text-decoration: none;
+}
+.post-back:hover {
+  color: #ff7a33;
+  text-decoration: underline;
+}
+
+/* Post Title & Content Styling (Scorn / 25th Ward / id 2002 vibe) */
+.post-body h1 {
+  font-family: 'Almendra', Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #d8c7a8; /* Weathered bone/parchment */
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+  margin: 0 0 22px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #3d362c;
+  text-shadow: 1px 2px 3px #000;
+}
+
+.post-body h2 {
+  font-family: 'Almendra', Georgia, serif;
+  font-size: 23px;
+  color: #d8c7a8;
+  border-bottom: 1px solid #2a2620;
+  padding-bottom: 4px;
+  margin: 30px 0 12px;
+}
+
+.post-body h3 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ff7a33;
+  margin: 22px 0 8px;
+}
+
+.post-body p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #cdc7bc;
+  margin: 0 0 15px;
+}
+
+.post-body a {
+  color: #9ab4c7;
+  text-decoration: underline;
+}
+.post-body a:hover {
+  color: #fff;
+}
+
+/* Retro square bullets matching the 2002 screenshot */
+.post-body ul {
+  list-style: none;
+  padding-left: 6px;
+  margin: 12px 0 18px;
+}
+.post-body ul li {
+  position: relative;
+  padding-left: 16px;
+  margin-bottom: 6px;
+  color: #cdc7bc;
+  font-size: 14.5px;
+}
+.post-body ul li::before {
+  content: "▪";
+  position: absolute;
+  left: 0;
+  color: #a39274;
+}
+
+/* Code blocks & inline code inside the dark box */
+.post-body pre {
+  background: #050505;
+  border: 1px solid #2d2923;
+  border-left: 3px solid #9e8d70;
+  padding: 14px;
+  font-size: 13px;
+  box-shadow: inset 0 0 12px #000;
+}
+
+.post-body code {
+  background: #141311;
+  border: 1px solid #26231e;
+  color: #e6dcc8;
+}
+.post-body pre code {
+  border: none;
+  background: none;
+}
+
+/* Images embedded in the markdown post */
+.post-body img:not(.ornament-left):not(.ornament-top-right) {
+  border: 1px solid #3a352d;
+  box-shadow: 0 4px 16px #000;
+}
+
+@media (max-width: 780px) {
+  .post-stage {
+    margin: 24px auto 40px;
+    padding: 0 14px;
+  }
+  .post-box {
+    padding: 22px 18px 32px;
+  }
+  .ornament-left,
+  .ornament-top-right {
+    display: none; /* Prevents horizontal overflow on narrow phone screens */
+  }
+}
 
