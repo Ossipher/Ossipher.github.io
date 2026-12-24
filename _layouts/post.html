@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} // {{ site.title }}</title>
-  <link rel="stylesheet" href="/style.css?v=10">
+  <link rel="stylesheet" href="/style.css?v=11">
   <script src="/rain.js" defer></script>
 </head>
 <body class="post-view">
@@ -21,25 +21,17 @@
     <a href="https://github.com/Ossipher">Github</a>
   </nav>
 
-  <!-- Centered framed box with overlapping PNG ornaments -->
   <div class="post-stage">
     <div class="post-box">
-      <!-- Your two custom PNG ornaments (swap filenames as needed) -->
-      <img class="ornament-left" src="/images/ornament-left.png" alt="">
-      <img class="ornament-top-right" src="/images/ornament-top-right.png" alt="">
-
       <div class="post-header-bar">
         <span class="post-tag">ARCHIVE // {{ page.date | date: "%Y.%m.%d" }}</span>
-        <a class="post-back" href="/">← RETURN TO INDEX</a>
+        <a class="post-back" href="/">&larr; back to index</a>
       </div>
+
+      <img class="post-hero" src="{{ page.image | default: '/images/placeholder.jpg' }}" alt="">
 
       <article class="post-body">
         <h1>{{ page.title }}</h1>
-
-        {% if page.image %}
-          <img class="post-hero" src="{{ page.image }}" alt="">
-        {% endif %}
-
         {{ content }}
       </article>
     </div>
