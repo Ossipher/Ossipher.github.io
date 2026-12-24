@@ -52,9 +52,7 @@ aside li a:hover { color: #fff; text-decoration: underline; }
 
 main { padding: 24px 32px 40px; }
 
-h1, h2, h3 { font-family: Arial, Helvetica, sans-serif; font-weight: 700; color: #fff;
-             line-height: 1.25; margin: 1em 0 .4em; }
-h1 { font-size: 26px; margin-top: 0; color: #ff7a33; }
+h1 { font-family: 'Almendra', serif; font-size: 30px; margin-top: 0; color: #ff7a33; }
 h2 { font-size: 20px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
 h3 { font-size: 17px; }
 a { color: #e9e5db; }
