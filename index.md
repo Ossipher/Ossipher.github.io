@@ -1,7 +1,9 @@
 ---
 title: Home
 ---
-## Posts
 {% for post in site.posts %}
-- {{ post.date | date: "%Y-%m-%d" }}: [{{ post.title }}]({{ post.url }})
+<div class="entry">
+<h3><a href="{{ post.url }}">{{ post.date | date: "%b. %-d, %Y" }} - {{ post.title }}</a></h3>
+<p>{{ post.excerpt | strip_html | truncatewords: 40 }}</p>
+</div>
 {% endfor %}
