@@ -54,3 +54,10 @@ pre code { color: var(--text); }
 blockquote { margin: 20px 0; padding: 4px 16px; border-left: 4px double var(--rust); }
 table { border-collapse: collapse; width: 100%; }
 th, td { border: 1px solid var(--metal); padding: 6px 10px; }
+
+nav .menu { margin-top: 10px; }
+nav .menu a { font: 24px 'VT323', monospace; color: var(--mint);
+              text-shadow: none; margin: 0 10px; }
+nav .menu a::before { content: "~ "; color: var(--rust); }
+nav .menu a::after { content: none; }
+nav .menu a:hover { color: #000; }
