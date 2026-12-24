@@ -1,24 +1,30 @@
 <!doctype html>
 <html lang="en">
-  <script src="/rain.js" defer></script>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | default: site.title }}</title>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=2">
+  <script src="/rain.js" defer></script>
 </head>
-<body>
-  <nav>
-    <a href="/">{{ site.title }}</a>
-    <div class="menu">
-      <a href="/">home</a>
-      <a href="/about.html">about</a>
-      <a href="https://github.com/Ossipher">github</a>
+<body class="{% if page.url == '/' %}home{% endif %}">
+  <div class="wrap">
+    <aside>
+      <a class="brand" href="/">Ossipher</a>
+      <p>offensive dev<br>security research</p>
+      <nav>
+        <a href="/">home</a>
+        <a href="/about.html">about</a>
+        <a href="https://github.com/Ossipher">github</a>
+      </nav>
+    </aside>
+    <div class="window">
+      <div class="bar">ossipher@lab:~{{ page.url }}</div>
+      <main>
+        {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
+        {{ content }}
+      </main>
     </div>
-  </nav>
-  <main>
-    {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
-    {{ content }}
-  </main>
+  </div>
 </body>
 </html>
