@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} // {{ site.title }}</title>
-  <link rel="stylesheet" href="/style.css?v=14">
+  <link rel="stylesheet" href="/style.css?v=15">
   <script src="/rain.js" defer></script>
   <script src="/ui.js" defer></script>
 </head>
@@ -28,7 +28,7 @@
     <div class="side">
       {% if page.image %}
       <figure class="win cover">
-        <div class="bar"><span>Cover</span></div>
+        <div class="bar"><span>[-]</span></div>
         <img src="{{ page.image }}" alt="">
       </figure>
       {% endif %}
@@ -40,6 +40,16 @@
           <dt>BY</dt><dd>Ossipher</dd>
         </dl>
       </div>
+      {% if page.resources %}
+      <div class="win">
+        <div class="bar">Resources</div>
+        <ul class="pad res">
+          {% for r in page.resources %}
+          <li><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.name }}</a>{% if r.note %}<small>{{ r.note }}</small>{% endif %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
       <div class="win" id="toc" hidden>
         <div class="bar">Contents</div>
         <ol class="pad"></ol>
