@@ -14,7 +14,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   x.fillStyle = 'rgba(0,0,0,.08)';
   x.fillRect(0, 0, c.width, c.height);
   x.globalCompositeOperation = 'source-over';
-  x.fillStyle = '#ff7a33';
+  x.fillStyle = '#9a9a9a';
   x.font = '14px monospace';
   drops.forEach((y, i) => {
     x.fillText(Math.random() > .5 ? '1' : '0', i * 14, y * 14);
