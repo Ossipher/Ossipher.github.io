@@ -1,5 +1,5 @@
 const c = document.createElement('canvas');
-c.style.cssText = 'position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.75';
+c.style.cssText = 'position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35';
 document.body.prepend(c);
 const x = c.getContext('2d');
 let drops;
@@ -9,12 +9,12 @@ function resize() {
 }
 resize();
 addEventListener('resize', resize);
-setInterval(() => {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
   x.globalCompositeOperation = 'destination-out';
   x.fillStyle = 'rgba(0,0,0,.08)';
   x.fillRect(0, 0, c.width, c.height);
   x.globalCompositeOperation = 'source-over';
-  x.fillStyle = '#9a9a9a';
+  x.fillStyle = '#ff7a33';
   x.font = '14px monospace';
   drops.forEach((y, i) => {
     x.fillText(Math.random() > .5 ? '1' : '0', i * 14, y * 14);
