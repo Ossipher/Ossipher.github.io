@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }} // {{ site.title }}</title>
-  <link rel="stylesheet" href="/style.css?v=11">
+  <link rel="stylesheet" href="/style.css?v=14">
   <script src="/rain.js" defer></script>
+  <script src="/ui.js" defer></script>
 </head>
 <body class="post-view">
   <header>
@@ -20,34 +21,40 @@
     <a href="/about.html">About</a>
     <a href="https://github.com/Ossipher">Github</a>
   </nav>
+  <div class="tape" aria-hidden="true"><div class="track"><span><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b></span><span><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b></span></div></div>
 
-  <div class="post-stage">
-    <div class="post-box">
-      <img class="ornament-left" src="/images/ornament-left.png" alt="">
-      <img class="ornament-top-right" src="/images/ornament-top-right.png" alt="">
-
-      <div class="post-layout">
-        {% if page.image %}
-          <div class="post-cover-col">
-            <img class="post-cover" src="{{ page.image }}" alt="">
-          </div>
-        {% endif %}
-
-        <div class="post-content-col">
-          <div class="post-header-bar">
-            <span class="post-tag">ARCHIVE // {{ page.date | date: "%Y.%m.%d" }}</span>
-            <a class="post-back" href="/">← BACK TO INDEX</a>
-          </div>
-
-          <article class="post-body">
-            <h1>{{ page.title }}</h1>
-            {{ content }}
-          </article>
-        </div>
+  <div id="progress" aria-hidden="true"></div>
+  <div class="post-layout">
+    <div class="side">
+      {% if page.image %}
+      <figure class="win cover">
+        <div class="bar"><span>Cover</span></div>
+        <img src="{{ page.image }}" alt="">
+      </figure>
+      {% endif %}
+      <div class="win">
+        <div class="bar">Details</div>
+        <dl class="pad">
+          <dt>DATE</dt><dd>{{ page.date | date: "%Y.%m.%d" }}</dd>
+          {% assign words = content | strip_html | number_of_words %}{% if words > 0 %}<dt>READ</dt><dd>{{ words | divided_by: 200 | plus: 1 }} min</dd>{% endif %}
+          <dt>BY</dt><dd>Ossipher</dd>
+        </dl>
+      </div>
+      <div class="win" id="toc" hidden>
+        <div class="bar">Contents</div>
+        <ol class="pad"></ol>
       </div>
     </div>
+
+    <main class="win">
+      <div class="bar"><span>Archive · {{ page.date | date: "%Y.%m.%d" }}</span><a href="/">← BACK TO INDEX</a></div>
+      <article class="post-body">
+        <h1>{{ page.title }}</h1>
+        {{ content }}
+      </article>
+    </main>
   </div>
 
-  <footer>Ossipher :: <a href="/">home</a></footer>
+  <footer><span>Ossipher :: <a href="/">home</a></span><span id="clock"></span></footer>
 </body>
 </html>
