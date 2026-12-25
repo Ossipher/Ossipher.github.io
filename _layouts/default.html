@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title | default: site.title }}</title>
-  <link rel="stylesheet" href="/style.css?v=10">
+  <link rel="stylesheet" href="/style.css?v=14">
   <script src="/rain.js" defer></script>
+  <script src="/ui.js" defer></script>
 </head>
 <body>
   <header>
@@ -20,28 +21,34 @@
     <a href="/about.html">About</a>
     <a href="https://github.com/Ossipher">Github</a>
   </nav>
+  <div class="tape" aria-hidden="true"><div class="track"><span><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b></span><span><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b><b>OSSIPHER</b><b>SECURITY RESEARCH NOTES</b></span></div></div>
+
   <div class="wrap">
-    <aside>
-      <h4>Whoami</h4>
-      <ul>
-        <li>A Security Person</li>
-      </ul>
-      <h4>Topics</h4>
-      <ul>
-        <li>Security Research Notes</li>
-        <li>Malware Techniques & Notes</li>
-        <li>Exploit Dev Learning Log</li>
-        <li>Misc</li>
-      </ul>
+    <aside class="win">
+      <div class="bar">Profile</div>
+      <div class="pad">
+        <h4>Whoami</h4>
+        <ul>
+          <li>A Security Person</li>
+        </ul>
+        <h4>Topics</h4>
+        <ul>
+          <li>Security Research Notes</li>
+          <li>Malware Techniques &amp; Notes</li>
+          <li>Exploit Dev Learning Log</li>
+          <li>Misc</li>
+        </ul>
+      </div>
     </aside>
-    <main>
-      {% if page.collection == "posts" %}
-        <img class="post-hero" src="{{ page.image | default: '/images/placeholder.jpg' }}" alt="">
-      {% endif %}
-      {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
-      {{ content }}
+    <main class="win">
+      <div class="bar">{% if page.url == "/" %}Posts{% else %}Page{% endif %}</div>
+      <div class="pad">
+        {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% endif %}
+        {{ content }}
+      </div>
     </main>
   </div>
-  <footer>Ossipher :: <a href="/">home</a></footer>
+
+  <footer><span>Ossipher :: <a href="/">home</a></span><span id="clock"></span></footer>
 </body>
 </html>
