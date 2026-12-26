@@ -33,9 +33,8 @@ In short: `CreateRemoteThread` is used only to bootstrap the registration stub; 
 
 ## 1. Executive Summary
 
-Modern endpoint detection and response (EDR) platforms heavily instrument thread creation primitives such as `CreateRemoteThread`, 
-`NtCreateThreadEx`, and `QueueUserAPC`. Security researchers and malware authors continuously look for ways to execute code without 
-spawning a new suspicious thread or triggering conventional injection telemetry.
+As you know, security researchers and malware authors continuously look for ways to execute code with less IoC when using threads & injection  
+techniques. So Was working on a yet another Injection tech...
 
 **Thread Pool Wait-Callback Proxy Execution** abuses an undocumented Native API in `ntdll.dll` named `RtlRegisterWait`. Instead of creating 
 a thread manually, the attacker registers a callback function with the Windows thread pool against a kernel object (such as an Event). 
@@ -43,12 +42,9 @@ When the object becomes signaled, the operating system's own thread pool worker 
 
 Because execution is proxied through a legitimate OS thread pool mechanism:
 
-- No `CreateRemoteThread` is required for the payload itself.
+- No `CreateRemoteThread` is required for the payload **itself** but more of a trigger .
 - The call stack originates from `ntdll!TppWorkerThread`, blending into normal system activity.
 - The payload executes under the context of a trusted, OS-managed thread inside the target process.
-
-This article covers the full internal mechanics, the local implementation using an executable `.text` section, and the 
-remote two-stage cross-process injection using a flattened MASM stub, `VirtualAllocEx`, and a single remote thread trigger.
 
 ---
 
