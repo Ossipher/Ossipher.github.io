@@ -6,7 +6,6 @@ resources:
     url: https://github.com/Ossipher/TP_WaitProxyInjection
 ---
 
-# Thread Pool Wait-Callback Proxy Execution: Local & Remote Process Injection via `RtlRegisterWait`
 
 > **Technique Classification:** Process Injection (`T1055`), Native API (`T1106`)  
 > **Target Architecture:** Windows x64  
